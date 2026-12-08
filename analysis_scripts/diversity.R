@@ -733,7 +733,10 @@ make.diversity.contrast.plot <- function(
       rows = vars(data.type, stat), scales = "free_y",
       labeller = labeller(
         contrast = DIVERSITY.PLOT.STYLES$contrast.labels,
-        data.type = DIVERSITY.SOURCE.LABELS, stat = c(pi = "π", theta = "θ")
+        data.type = DIVERSITY.SOURCE.LABELS,
+        stat = as_labeller(
+          c(pi = "pi", theta = "theta[W]"), default = label_parsed
+        )
         )
       )
     } else {
@@ -741,7 +744,9 @@ make.diversity.contrast.plot <- function(
       cols = vars(contrast), rows = vars(stat), scales = "free_y",
       labeller = labeller(
         contrast = DIVERSITY.PLOT.STYLES$contrast.labels,
-        stat = c(pi = "π", theta = "θ")
+        stat = as_labeller(
+          c(pi = "pi", theta = "theta[W]"), default = label_parsed
+        )
         )
       )
     }
@@ -821,7 +826,9 @@ make.diversity.population.empirical.contrast.plot <- function(data) {
       cols = vars(contrast), rows = vars(stat), scales = "free_y",
       labeller = labeller(
         contrast = DIVERSITY.PLOT.STYLES$contrast.labels.emp,
-        stat = c(pi = "π", theta = "θ"))
+        stat = as_labeller(
+          c(pi = "pi", theta = "theta[W]"), default = label_parsed
+        ))
       ) +
     scale_color_manual(
       values = DIVERSITY.PLOT.STYLES$contrast.colors, breaks = active.contrasts,
@@ -1110,7 +1117,9 @@ make.diversity.plot <- function(
     facet_grid(
       stat ~ ., scales = "free_y",
       labeller = labeller(
-        stat = c(pi = "π", theta = "θ")
+        stat = as_labeller(
+          c(pi = "pi", theta = "theta[W]"), default = label_parsed
+        )
         )
       ) +
     scale_color_manual(values = styles$empirical.colors) +

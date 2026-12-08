@@ -1131,7 +1131,7 @@ sfs.bootstrap.proportion.plots <- imap(list(
   ), function(data.types, tag) {
   return(make.sfs.plot(
     sfs.summaries$proportion, "mean",
-    "Prop. of sites", FALSE, data.types,
+    "Proportion of\nsegregating sites", FALSE, data.types,
     tag,
     show.all = FALSE
     ))
@@ -1150,7 +1150,7 @@ sfs.bootstrap.proportion.datatype.interval.plots <- imap(list(
   all.datatypes.adx.asw = SFS.PLOT.STYLES$plot.configs$all.datatypes.adx.asw
   ), function(data.types, tag) {
   return(make.sfs.plot(
-    sfs.summaries$proportion, "mean", "Prop. of sites",
+    sfs.summaries$proportion, "mean", "Proportion of\nsegregating sites",
     FALSE, data.types, tag, show.all = FALSE, facet.by.datatype = TRUE
     ))
   })

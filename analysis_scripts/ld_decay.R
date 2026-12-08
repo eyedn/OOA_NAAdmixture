@@ -845,7 +845,8 @@ make.bootstrap.ld.plot <- function(data, data.types, view, title = view) {
       limits = c(5000, 200000), breaks = LD.PLOT.DISTANCE.BINS.LABELS
       ) +
     labs(
-      x = "Distance between SNPs (bp)", y = expression("Mean " * r^2),
+      x = "Distance between SNPs (bp)",
+      y = expression("Mean pairwise " * italic(r)^2),
       title = title, color = NULL, fill = NULL
       ) +
     theme()

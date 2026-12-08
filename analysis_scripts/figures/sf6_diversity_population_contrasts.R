@@ -33,11 +33,11 @@ sf6.diversity.population.contrasts <-
        labeller = labeller(
          contrast = DIVERSITY.PLOT.STYLES$contrast.labels,
          .rows = as_labeller(c(
-           "Simulation_2T12Consistent pi" = "T.C. π",
-           "Simulation_2T12Consistent_simDown pi" = "T.C.D. π",
-           "Simulation_2T12Consistent theta" = "T.C. θ",
-           "Simulation_2T12Consistent_simDown theta" = "T.C.D. θ"
-           ))
+           "Simulation_2T12Consistent pi" = "'T.C.'~pi",
+           "Simulation_2T12Consistent_simDown pi" = "'T.C.D.'~pi",
+           "Simulation_2T12Consistent theta" = "'T.C.'~theta[W]",
+           "Simulation_2T12Consistent_simDown theta" = "'T.C.D.'~theta[W]"
+           ), default = label_parsed)
          )
      ) +
      theme(
@@ -50,7 +50,9 @@ sf6.diversity.population.contrasts <-
         cols = vars(contrast), rows = vars(stat), scales = "free_y", 
         labeller = labeller(
           contrast = DIVERSITY.PLOT.STYLES$contrast.labels.emp,
-          stat = c(pi = "π", theta = "θ"))
+          stat = as_labeller(
+            c(pi = "pi", theta = "theta[W]"), default = label_parsed
+          ))
       ) +
       theme(
         legend.position = "none"

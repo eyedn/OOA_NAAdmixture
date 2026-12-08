@@ -392,7 +392,7 @@ make.bootstrap.kinship.plot <- function(
       breaks = levels(plotted$plot.key),
       labels = styles$fill.labels[levels(plotted$plot.key)]
       ) +
-    labs(title = title, x = "Pairwise KING kinship", y = "Fraction of pairs",
+    labs(title = title, x = "Pairwise kinship", y = "Fraction of pairs",
       fill = NULL) +
     guides(fill = guide_legend(order = 1, nrow = 1, byrow = TRUE))
   if (facet.by.datatype) {
@@ -928,7 +928,7 @@ make.kinship.contrast.plot <- function(data, interval.label, title) {
     scale_fill_manual(values = KINSHIP.CONTRAST.COLORS[active.contrasts],
       breaks = active.contrasts,
       labels = KINSHIP.CONTRAST.LABELS[active.contrasts]) +
-    labs(x = "Pairwise KING kinship", y = "Difference",
+    labs(x = "Pairwise kinship", y = "Difference",
       color = NULL, fill = NULL, title = title,
       subtitle = paste(interval.label, "interval")) +
     guides(
@@ -1058,23 +1058,23 @@ kinship.empirical.contrast.plots <- list(
   )
 kinship.bootstrap.tcd.1kg <- make.bootstrap.kinship.plot(
   kinship.summary, kinship.breaks, KINSHIP.PLOT.STYLES$plot.configs$tcd.1kg,
-  "Pairwise KING kinship: chromosome 1 TCD and 1kG",
+  "Pairwise kinship: chromosome 1 TCD and 1kG",
   x.limits = c(-0.1, 0.05), tag = "tcd.1kg"
   )
 kinship.bootstrap.all.datatypes.adx.asw <- make.bootstrap.kinship.plot(
   kinship.summary, kinship.breaks, KINSHIP.PLOT.STYLES$plot.configs$all.datatypes.adx.asw,
-  "Pairwise KING kinship: chromosome 1 all ADX sources and ASW",
+  "Pairwise kinship: chromosome 1 all ADX sources and ASW",
   x.limits = c(-0.2, 0.05), tag = "all.datatypes.adx.asw"
   )
 kinship.bootstrap.tcd.1kg.datatype.interval <- make.bootstrap.kinship.plot(
   kinship.summary, kinship.breaks, KINSHIP.PLOT.STYLES$plot.configs$tcd.1kg,
-  "Pairwise KING kinship: chromosome 1 TCD and 1kG",
+  "Pairwise kinship: chromosome 1 TCD and 1kG",
   x.limits = c(-0.1, 0.05), tag = "tcd.1kg", facet.by.datatype = TRUE
   )
 kinship.bootstrap.all.datatypes.adx.asw.datatype.interval <-
   make.bootstrap.kinship.plot(
     kinship.summary, kinship.breaks, KINSHIP.PLOT.STYLES$plot.configs$all.datatypes.adx.asw,
-    "Pairwise KING kinship: chromosome 1 all ADX sources and ASW",
+    "Pairwise kinship: chromosome 1 all ADX sources and ASW",
     x.limits = c(-0.2, 0.05), tag = "all.datatypes.adx.asw",
     facet.by.datatype = TRUE
     )

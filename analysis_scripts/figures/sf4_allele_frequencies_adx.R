@@ -33,7 +33,9 @@ sf4.allele.frequencies.adx <- guide_area() / (
       facet_grid(
         stat ~ ., scales = "free_y", switch = "y",
         labeller = labeller(
-          stat = c(pi = "π", theta = "θ")
+          stat = as_labeller(
+            c(pi = "pi", theta = "theta[W]"), default = label_parsed
+          )
         )
       ) +
       guides(

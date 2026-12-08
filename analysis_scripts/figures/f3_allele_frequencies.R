@@ -40,7 +40,9 @@ f3.allele.frequncies <- (
               scales = "free_y",
               switch = "y",
               labeller = labeller(
-                stat = c(pi = "π", theta = "θ")
+                stat = as_labeller(
+                  c(pi = "pi", theta = "theta[W]"), default = label_parsed
+                )
               )
             ) +
             guides(
