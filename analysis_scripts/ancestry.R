@@ -82,7 +82,7 @@ ANCESTRY.PLOT.STYLES <- list(
     `TC-LG` = "#002526" 
     ),
   contrast.labels = c(
-    `TC-Emp` = "T.C. ADX - ASW", `TCD-Emp` = "T.C.D. ADX- ASW",
+    `TC-Emp` = "T.C. ADX - ASW", `TCD-Emp` = "T.C.D. ADX - ASW",
     `LG-Emp` = "L.G. ADX - ASW", `LGD-Emp` = "L.G.D. ADX - ASW",
     `TC-TCD` = "T.C. ADX - T.C.D. ADX", `LG-LGD` = "L.G. ADX - L.G.D. ADX",
     `TC-LG` = "T.C. ADX - L.G. ADX"
