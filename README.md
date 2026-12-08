@@ -19,7 +19,8 @@ cohort, not a representation of all African American populations.
 
 ## 2. Environments + modules used
 
-Create the Python environments from the repository root:
+The Python environments were defined by two Conda specifications. Environment
+creation used the following commands from the repository root:
 
 ```bash
 conda env create -f environment_OOA_NAAdmixture.yml
@@ -31,7 +32,7 @@ numpy, pandas, pyarrow, scikit-allel, and tspop. The separate fastStructure
 environment uses Python 2.7, numpy, scipy, Cython 0.24, and GSL. These YAML files
 are dependency specifications rather than fully pinned environment snapshots.
 
-The Slurm workers load USC cluster modules with `ml`, after `module purge`:
+The Slurm workers use the following software modules:
 
 - `gcc/13.3.0`
 - `htslib/1.19.1`
@@ -40,10 +41,9 @@ The Slurm workers load USC cluster modules with `ml`, after `module purge`:
 - `plink2/2.00a4.3`
 - `conda`
 
-Each worker loads the subset it needs. Workers source
-`/apps/conda/miniforge3/25.3.0/etc/profile.d/conda.sh`. ADMIXTURE and
-fastStructure executable paths are configured in `other_scripts/const.sh`;
-these programs must also be installed separately.
+Each worker loaded the subset required for its analysis. ADMIXTURE and
+fastStructure were installed separately, with executable paths recorded in
+`other_scripts/const.sh`.
 
 R analysis requires tidyverse, nanoparquet, ggh4x, patchwork, glue, scales,
 future, furrr, and parallelly. The repository does not specify an R version or
@@ -51,19 +51,19 @@ provide an R package lockfile.
 
 ## 3. Slurm scripts usage
 
-Run the numbered submission scripts with Bash from the repository root.
-They submit their own Slurm jobs; do not submit the wrappers with `sbatch`.
+The computational workflow was submitted through five numbered Bash scripts
+from the repository root. Each script submitted its worker jobs with `sbatch`.
 
-First edit `other_scripts/const.sh` for your installation: repository and
-software paths, input references, empirical data, output locations, account,
-partition, email, and resource settings. Current defaults use 50 replicates,
+Repository and software paths, input references, empirical data, output
+locations, and Slurm resource settings were centralized in
+`other_scripts/const.sh`. The configured defaults specify 50 replicates,
 500 sampled individuals per simulated population, chromosomes 1–22, and a
 maximum of 100 concurrent array tasks.
 
-Required external inputs include the configured 1000 Genomes VCF and PLINK
+External inputs included the configured 1000 Genomes VCF and PLINK
 files, retained-sample list, chromosome lengths, intergenic intervals, and
-mask intervals. These paths point to the author's cluster data installation;
-the submission scripts do not download or construct all of these inputs.
+mask intervals. These inputs were supplied separately from the submission
+workflow. Log paths were specified in the submission scripts.
 
 | Command | Purpose |
 | --- | --- |
@@ -73,37 +73,34 @@ the submission scripts do not download or construct all of these inputs.
 | `bash 4_submit_calc_onekg_genome_stats.sh` | Calculate and combine empirical genome statistics. |
 | `bash 5_submit_calc_simOnekgDownsample_chrom_stats.sh` | Match simulated SNP density to empirical data, calculate statistics, and combine results. |
 
-Wait for step 1 to finish successfully before step 2. Complete the empirical
-preparation in step 3 before steps 4 and 5; step 5 also requires the simulated
-data. Dependencies within each multi-stage wrapper use Slurm `afterok`;
-separate invocations of the numbered wrappers are not automatically chained.
-Submission returning successfully means jobs were queued, not completed.
+Simulation statistics in step 2 depended on the simulation outputs from
+step 1. Empirical preparation in step 3 supplied inputs for steps 4 and 5;
+step 5 also used the simulated data. Within each multi-stage submission,
+Slurm `afterok` dependencies enforced successful completion of preceding jobs.
+The numbered submission scripts were invoked separately.
 
 `OUT_DIR` in `other_scripts/const.sh` selects the simulation trajectory through
-its suffix: `_2T12Consistent` or `_largeGrowth`. Run the simulation and
-simulation-statistics workflows for each trajectory needed by the analyses.
+its suffix: `_2T12Consistent` or `_largeGrowth`. The simulation and
+simulation-statistics workflows were applied to both trajectories.
 Density-matched output directories append `OnekgDownsample` to `OUT_DIR`.
-Empirical outputs use `ONEKG_OUT_DIR`. Logs currently go under
-`/home1/karatas/logs/`, grouped by job name.
+Empirical outputs use `ONEKG_OUT_DIR`. Logs are grouped by job name in the
+configured log directories.
 
-Existing-output handling differs among worker stages. Some simulation products
-are reused when present, while other products are regenerated. Review the
-relevant worker before rerunning against an existing output directory.
+Existing-output handling is stage dependent: some simulation products are
+reused when present, while other products are regenerated.
 
 ## 4. Analysis usage for generating figure objects
 
-R scripts read the pipeline's summary data and produce reusable ggplot and
-patchwork objects. Manuscript figure scripts save these objects as `.rds`
-files; they do not export publication image files automatically.
+R scripts read the pipeline's summary data and generated reusable ggplot and
+patchwork objects. Manuscript figure scripts assembled these objects and saved
+them as `.rds` files. Image export was a separate step.
 
-Before running R, update the paths in the analysis and figure scripts for your
-installation. They currently call
-`setwd("~/OOA_NAAdmixture/analysis_scripts/")`, read from `~/scratch/`, and
-write to `/home1/karatas/proj/OOA_NAAdmixture_data`. The analysis expects both
+Working directories, input data directories, and output locations were
+specified within the analysis and figure scripts. The analyses used both
 growth trajectories, their density-matched counterparts, and empirical data
-at the configured locations. There is no single command-line path override.
+at these configured locations.
 
-The analysis scripts execute their workflows when sourced:
+The analysis workflows were executed by sourcing the following scripts:
 
 | Analysis script | Figure content |
 | --- | --- |
@@ -114,10 +111,11 @@ The analysis scripts execute their workflows when sourced:
 | `ld_decay.R` | LD decay and contrasts |
 | `kinship.R` | Kinship distributions and contrasts |
 
-For example, after configuring paths, generate the ancestry figure in R:
+For example, the ancestry analysis and figure assembly were run in R as
+follows, starting from the repository root:
 
 ```r
-setwd("~/OOA_NAAdmixture/analysis_scripts")
+setwd("analysis_scripts")
 Sys.setenv(OOA_BOOTSTRAP_WORKERS = "4")
 source("ancestry.R")
 source("figures/f2_ancestry.R")
@@ -125,11 +123,11 @@ source("figures/f2_ancestry.R")
 
 `OOA_BOOTSTRAP_WORKERS` controls parallel bootstrap workers. If unset, the
 helper defaults to one fewer than the available cores, with a minimum of one.
-Choose a worker count appropriate for the allocated CPUs and memory.
+The example above specifies four workers.
 
-Figure scripts source their supporting analysis if expected plot objects are
-absent. In an existing R session, source the analysis again after changing
-inputs or plotting settings so figures use refreshed objects.
+Figure scripts source their supporting analysis when expected plot objects
+are absent. When those objects are already present in the R session, the
+figure scripts reuse them.
 
 Main figure entry points are `f1_model.R`, `f2_ancestry.R`,
 `f3_allele_frequencies.R`, and `f4_kinship.R` under
@@ -137,19 +135,17 @@ Main figure entry points are `f1_model.R`, `f2_ancestry.R`,
 `sf1_` through `sf10_` prefixes in the same directory. Each script saves a
 correspondingly named RDS object in its configured `OUTPUT.DIR`.
 
-Read and export a saved object separately, for example:
+Saved objects could subsequently be read and exported. The following example
+illustrates this separate export step using a generic output path:
 
 ```r
 library(ggplot2)
 library(patchwork)
-figure <- readRDS(
-  "/home1/karatas/proj/OOA_NAAdmixture_data/f2_ancestry.rds"
-)
+figure <- readRDS("/path/to/outputs/f2_ancestry.rds")
 print(figure)
 ggsave("f2_ancestry.pdf", plot = figure, width = 12, height = 8)
 ```
 
-The export dimensions above are an example; choose dimensions for the intended
-layout. RDS writes to an existing filename replace that saved object. Analysis
+The export dimensions above are illustrative. RDS writes to an existing filename replace that saved object. Analysis
 scripts also save intermediate plot objects to their configured output
 directories. Supplementary table scripts are in `analysis_scripts/tables/`.
